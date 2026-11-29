@@ -1,0 +1,42 @@
+# Thekedar — "Bol do, ho gaya."
+
+A construction supply-chain agent for the **Kaya AI Grand Challenge** (Track 01 AGI, Students division).
+
+A builder says "saman chahiye" — Thekedar does the rest: it plans the steps itself, finds the best rates, compares quotes, checks suppliers, and gives a final order list with the total cost. One job, end to end.
+
+## The demo story
+
+A builder is building a 2-room house. He says "saman chahiye".
+
+1. **Material list** — what is needed, and how much.
+2. **Best rates** — the best rate for each material.
+3. **Compare 3 quotes** — side by side, in the same units.
+4. **Supplier check** — is the supplier real and reliable?
+5. **Final order list** — items, quantities, total cost.
+
+## What it does
+
+- **Self-check** — verifies its own numbers, cites its sources, and gives a confidence score with every answer. It never invents numbers, vendors, or sources.
+- **Hindi + English** — input and output in both languages.
+- **Budget guard** — stays inside the builder's budget, and says where to cut if the total goes over.
+- **Quote-trap detection** — normalises units (per bag vs per tonne) and flags hidden GST and missing delivery charges.
+- **Human approval** — asks "ye order kar dun?" before any order or payment. It never buys without a yes.
+- **Run meter** — shows the time and cost of each run, and names the AI models used.
+
+## Judges' requirements
+
+- Callable as an MCP server (another agent can call it).
+- Structured JSON output.
+- README and easy setup (this file).
+- Sources cited, confidence scores, no invented numbers.
+
+## Team
+
+- Satyam Patel (IIT Madras BS, Data Science) — satyampatelz
+- Shivam Kumar (IIT Madras BS, Data Science)
+
+## Status
+
+Build window: 29 Nov – 6 Dec 2026. Round 1 submission closes Sun 6 Dec 2026 (repo + README, 5-min demo video, 8–10 slide deck).
+
+Day 1 (29 Nov): repo created, README + design. The agent itself is built over the following days — see [DESIGN.md](DESIGN.md).
