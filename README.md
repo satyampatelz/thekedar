@@ -40,3 +40,5 @@ A builder is building a 2-room house. He says "saman chahiye".
 Build window: 29 Nov – 6 Dec 2026. Round 1 submission closes Sun 6 Dec 2026 (repo + README, 5-min demo video, 8–10 slide deck).
 
 Day 1 (29 Nov): repo created, README + design. The agent itself is built over the following days — see [DESIGN.md](DESIGN.md).
+
+Day 2 (30 Nov): step 1 of the demo story — material list (`thekedar/material_list.py`): per-room table, 2-room house gives 5 materials (80 cement bags, 8000 bricks, 300 cu ft sand, 240 cu ft aggregate, 500 kg steel). Quantities are demo estimates; the builder confirms them before ordering. 4 tests pass.
