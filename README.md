@@ -44,3 +44,5 @@ Day 1 (29 Nov): repo created, README + design. The agent itself is built over th
 Day 2 (30 Nov): step 1 of the demo story — material list (`thekedar/material_list.py`): per-room table, 2-room house gives 5 materials (80 cement bags, 8000 bricks, 300 cu ft sand, 240 cu ft aggregate, 500 kg steel). Quantities are demo estimates; the builder confirms them before ordering. 4 tests pass.
 
 Day 3 (1 Dec): step 2 of the demo story — best rates (`thekedar/best_rates.py`): each material gets a demo rate and a line cost (quantity × rate). 2-room house total is ₹1,49,800 (cement ₹30,400, bricks ₹56,000, sand ₹16,500, aggregate ₹14,400, steel ₹32,500). Rates are demo estimates only; real rates come from supplier quotes in step 3. 4 new tests, 8/8 pass in total.
+
+Day 4 (2 Dec): step 3 of the demo story — compare 3 quotes (`thekedar/compare_quotes.py`): the same 2-room house list priced at 3 demo suppliers, in the same units. Cheapest is Patna Cement House at ₹1,43,000 (Sharma Traders ₹1,49,800); Bihar Building Supply is incomplete (no steel rate), so it is flagged and gets no total instead of being guessed. 4 new tests, 12/12 pass in total.
