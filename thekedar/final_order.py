@@ -7,6 +7,7 @@
 # and it never orders without the builder saying yes to
 # "ye order kar dun?".
 
+from thekedar.budget_guard import check_budget, suggest_cut
 from thekedar.compare_quotes import DEMO_QUOTES
 
 
@@ -29,8 +30,12 @@ def pick_supplier(comparison, checks):
     return best
 
 
-def build_final_order(items, comparison, checks):
-    """Build the final order list, or refuse if no supplier is safe."""
+def build_final_order(items, comparison, checks, budget=None):
+    """Build the final order list, or refuse if no supplier is safe.
+
+    If the builder gave a budget, the order also carries the budget
+    check: within budget, or over by how much and where to cut.
+    """
     best = pick_supplier(comparison, checks)
     if best is None:
         # No supplier passed every check: do not order from anyone.
@@ -71,7 +76,7 @@ def build_final_order(items, comparison, checks):
             gap = row["total"] - total
             if savings == 0 or gap < savings:
                 savings = gap
-    return {
+    order = {
         "supplier": supplier,
         "ready": True,
         "reason": "",
@@ -80,6 +85,13 @@ def build_final_order(items, comparison, checks):
         "savings": savings,
         "approval": "ye order kar dun?",
     }
+    if budget is not None:
+        # Budget guard: check the total, and say where to cut if over.
+        check = check_budget(total, budget)
+        order["budget"] = check
+        if not check["within"]:
+            order["budget_note"] = suggest_cut(lines, check["over_by"])
+    return order
 
 
 if __name__ == "__main__":
