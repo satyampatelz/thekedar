@@ -5,6 +5,8 @@
 # piece, per cubic foot, per kg), so the totals can be compared fairly.
 # The quotes below are DEMO quotes for the hackathon demo only.
 # Real quotes come from real suppliers in the live agent.
+# Traps (hidden GST, missing delivery) come from quote_traps.py.
+from thekedar.quote_traps import traps_for
 
 # Demo quotes: supplier name -> rate per unit for each material.
 DEMO_QUOTES = {
@@ -50,6 +52,7 @@ def compare_quotes(items):
                 "total": None,
                 "complete": False,
                 "missing": missing,
+                "traps": traps_for(supplier),
             })
             continue
         total = 0
@@ -61,6 +64,7 @@ def compare_quotes(items):
             "total": total,
             "complete": True,
             "missing": [],
+            "traps": traps_for(supplier),
         })
     return rows
 
@@ -88,5 +92,8 @@ if __name__ == "__main__":
         else:
             print(row["supplier"], "is incomplete, missing:",
                   ", ".join(row["missing"]))
+        # A cheap-looking quote can hide GST or delivery charges.
+        for trap in row["traps"]:
+            print("  trap:", trap)
     best = cheapest_quote(comparison)
     print("Cheapest:", best["supplier"], "Rs", best["total"])

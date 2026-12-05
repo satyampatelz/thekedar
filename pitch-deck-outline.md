@@ -28,7 +28,7 @@ Real numbers only — demo rates/quotes are labelled demo, never presented as re
 ## Slide 6 — Trust rules (partly built — see below)
 - Self-check: verifies numbers, cites sources, confidence score; never invents numbers/vendors. — NOT built yet.
 - Budget guard: stays in budget, says where to cut if over. — BUILT 4 Dec evening (`budget_guard.py`): total vs budget, biggest line named (demo: ₹1,43,000 vs ₹1,40,000 budget → ₹3,000 over, cut bricks ₹56,000).
-- Quote-trap detection: unit normalisation, hidden GST / delivery flags. — PARTLY built: same-units compare + incomplete quote flagged (no steel → no total, never guessed). Per-tonne normalisation + GST/delivery flags still pending (5 Dec build).
+- Quote-trap detection: unit normalisation, hidden GST / delivery flags. — BUILT 5 Dec (`quote_traps.py`): per-tonne/per-thousand rates normalised to the list's units (₹7,600/tonne cement = ₹380/bag, ₹60,000/tonne steel = ₹60/kg); traps flagged per quote — Sharma hides delivery, Bihar hides GST + delivery, Patna has none; traps show on the compared rows.
 - Human approval: "ye order kar dun?" — never buys without a yes. — BUILT (`final_order.py`, 4 Dec).
 
 ## Slide 7 — How it runs (build pending — confirm before finalising)
@@ -37,7 +37,7 @@ Real numbers only — demo rates/quotes are labelled demo, never presented as re
 
 ## Slide 8 — What is built (proof)
 - Repo: github.com/satyampatelz/thekedar (public), README + setup.
-- Steps 1–5 done 30 Nov–4 Dec, 20/20 tests pass. Budget guard added 4 Dec evening, 24/24 pass. Step 5 (final order list) = 4 Dec build.
+- Steps 1–5 done 30 Nov–4 Dec, 20/20 tests pass. Budget guard added 4 Dec evening, 24/24 pass. Quote-trap detection added 5 Dec, 28/28 pass. Step 5 (final order list) = 4 Dec build.
 - Demo video (up to 5 min) — Sat records in his voice; script flow = slide 4–5 story.
 
 ## Slide 9 — Why it wins / what is next
@@ -52,4 +52,4 @@ Real numbers only — demo rates/quotes are labelled demo, never presented as re
 - [ ] Demo video recorded (his voice) — up to 5 min.
 - [ ] Shivam's Devpost username — needed to add him as teammate.
 - [ ] Deck built from this outline (approve outline first).
-- [ ] Steps 5 + guards (4–5 Dec build) confirmed in repo before recording — budget guard + human approval done 4 Dec evening; quote-trap (GST/delivery flags) + self-check/run meter/MCP/JSON still pending (5 Dec build).
+- [ ] Steps 5 + guards (4–5 Dec build) confirmed in repo before recording — budget guard + human approval done 4 Dec evening; quote-trap detection (GST/delivery flags) done 5 Dec; self-check/run meter/MCP/JSON still pending.
